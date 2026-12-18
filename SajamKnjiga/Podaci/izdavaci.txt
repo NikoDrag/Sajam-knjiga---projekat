@@ -1,2 +1,4 @@
-123|Marlon|45
-4321|Klet Srbija|
+IZ-01|Laguna Plus|A-1003
+IZ-02|Prosveta Nova|A-1001
+IZ-03|Kreativni centar|A-1006
+IZ-04|Dunavska knjiga|
