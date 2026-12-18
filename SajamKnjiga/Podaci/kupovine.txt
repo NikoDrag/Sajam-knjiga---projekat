@@ -1,6 +1,6 @@
-CK-1-2023|978-86-001-0001|12.10.2025|5|Odlična knjiga, preporučujem
 CK-1-2023|978-86-001-0003|13.10.2025|3|Dobra, ali predugačka
-CK-2-2023|978-86-001-0007|12.10.2025|4|Zanimljiva priča
+CK-3-2023|978-86-001-0009|14.10.2025|5|Deca je obožavaju
+CK-3-2023|978-86-001-0010|14.10.2025|5|Prelepe ilustracije
 CK-5-2024|978-86-001-0004|15.10.2025|2|Nije mi se dopala
 CK-5-2024|978-86-001-0011|15.10.2025|4|Napeto do kraja
 CK-6-2024|978-86-001-0012|16.10.2025|5|Sjajni recepti

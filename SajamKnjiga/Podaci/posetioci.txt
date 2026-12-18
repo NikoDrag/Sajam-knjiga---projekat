@@ -1,7 +1,6 @@
-CK-1-2023|Marko|Marković|14.05.1990|Gogoljeva|5|Novi Sad|Srbija|0601112233|marko.markovic@mail.rs|3|Redovan|4|978-86-001-0004;978-86-001-0006
-CK-2-2023|Luka|Lučić|02.11.1987|Braće Ribnikar|12|Novi Sad|Srbija|0612223344|luka.lucic@mail.rs|3|VIP|4|978-86-001-0011
-CK-4-2023|Kristina|Krunić|08.08.2001|Crvenog krsta|19|Kragujevac|Srbija|0634445566|kristina.krunic@mail.rs|2|Redovan|0|978-86-001-0001;978-86-001-0008
+CK-1-2023|Marko|Marković|14.05.1990|Gogoljeva|5|Novi Sad|Srbija|0601112233|marko.markovic@mail.rs|3|Redovan|3|978-86-001-0004;978-86-001-0006
+CK-2-2023|Luka|Lučić|02.11.1987|Braće Ribnikar|12|Novi Sad|Srbija|0612223344|luka.lucic@mail.rs|3|VIP|0|978-86-001-0011
+CK-3-2023|Ana|Savić|21.03.1995|Daničićeva|9|Novi Sad|Srbija|0623334455|ana.savic@mail.rs|3|VIP|5|
 CK-5-2024|Petar|Popović|17.01.1979|Bulevar kralja Aleksandra|73|Beograd|Srbija|0645556677|petar.popovic@mail.rs|2|Redovan|3|978-86-001-0012
-CK-6-2024|Milica|Tomić|30.06.1999|Maksima Gorkog|14|Novi Sad|Srbija|0656667788|milica.tomic@mail.rs|2|VIP|5|978-86-001-0005
+CK-6-2024|Milica|Panic|30.06.1999|Maksima Gorkog|14|Novi Sad|Srbija|0656667788|milica.tomic@mail.rs|2|VIP|5|
 CK-7-2025|Nemanja|Stanković|11.12.1984|Obilićev venac|2|Niš|Srbija|0667778899|nemanja.stankovic@mail.rs|1|Redovan|4|
-CK-8-2025|Jovana|Ristić|25.04.2003|Trg slobode|7|Subotica|Srbija|0678889900|jovana.ristic@mail.rs|1|Redovan|0|978-86-001-0007;978-86-001-0009

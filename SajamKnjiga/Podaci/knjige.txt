@@ -1,10 +1,7 @@
-978-86-001-0001|Senke nad Dunavom|Roman|2015|1290|342|IZ-02
 978-86-001-0002|Poslednji voz za Sombor|Roman|2019|1490|298|IZ-02
 978-86-001-0003|Tajna stare apoteke|Krimi|2021|1190|256|IZ-01
 978-86-001-0004|Hronika jednog sela|Istorijski roman|2008|1590|412|IZ-01
-978-86-001-0005|Pisma iz Pariza|Epistolarni roman|2012|990|188|IZ-03
 978-86-001-0006|Zvezde iznad Fruške gore|Fantastika|2023|1390|276|IZ-03
-978-86-001-0007|Algoritam srca|Naučna fantastika|2020|1290|320|IZ-04
 978-86-001-0008|Mali vodič kroz kosmos|Popularna nauka|2017|1690|224|IZ-04
 978-86-001-0009|Bajke za laku noć|Dečja književnost|2016|890|96|IZ-03
 978-86-001-0010|Čarobna olovka|Dečja književnost|2022|790|80|IZ-03
