@@ -1,2 +1,2 @@
-67|Zla banja|Drama|2000|2000|200|4321
+67|Kukovo|Drama|2001|2000|200|4321
 2006|Pjevaljka|Komedija|2001|2000|54|123
