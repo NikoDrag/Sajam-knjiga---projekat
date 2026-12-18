@@ -1,0 +1,49 @@
+<Window x:Class="GUI.Prozori.KnjigaDijalog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Knjiga" Width="420" SizeToContent="Height"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Content="ISBN:"/>
+        <TextBox Grid.Row="0" Grid.Column="1" x:Name="IsbnBox" Margin="0,3"/>
+
+        <Label Grid.Row="1" Content="Naziv:"/>
+        <TextBox Grid.Row="1" Grid.Column="1" x:Name="NazivBox" Margin="0,3"/>
+
+        <Label Grid.Row="2" Content="Žanr:"/>
+        <TextBox Grid.Row="2" Grid.Column="1" x:Name="ZanrBox" Margin="0,3"/>
+
+        <Label Grid.Row="3" Content="Godina izdanja:"/>
+        <TextBox Grid.Row="3" Grid.Column="1" x:Name="GodinaBox" Margin="0,3"/>
+
+        <Label Grid.Row="4" Content="Cena:"/>
+        <TextBox Grid.Row="4" Grid.Column="1" x:Name="CenaBox" Margin="0,3"/>
+
+        <Label Grid.Row="5" Content="Broj strana:"/>
+        <TextBox Grid.Row="5" Grid.Column="1" x:Name="StraneBox" Margin="0,3"/>
+
+        <Label Grid.Row="6" Content="Izdavač:"/>
+        <ComboBox Grid.Row="6" Grid.Column="1" x:Name="IzdavacBox" Margin="0,3" DisplayMemberPath="Naziv"/>
+
+        <StackPanel Grid.Row="7" Grid.ColumnSpan="2" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Potvrdi" Width="80" Margin="0,0,8,0" IsDefault="True" Click="Potvrdi_Click"/>
+            <Button Content="Odustani" Width="80" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

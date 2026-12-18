@@ -58,7 +58,7 @@ namespace GUI.Controls
         private void Novi_CanExecute(object sender, CanExecuteRoutedEventArgs e)
         {
             string tab = IzabraniTab();
-            e.CanExecute = tab == "Posetioci" || tab == "Autori";
+            e.CanExecute = tab == "Posetioci" || tab == "Autori" || tab == "Knjige";
         }
 
         private void Novi_Executed(object sender, ExecutedRoutedEventArgs e)
@@ -84,12 +84,22 @@ namespace GUI.Controls
                     OsveziTabelu("AutoriGrid");
                 }
             }
+            else if (tab == "Knjige")
+            {
+                KnjigaDijalog dijalog = new KnjigaDijalog();
+                dijalog.Owner = Window.GetWindow(this);
+                if (dijalog.ShowDialog() == true && dijalog.Rezultat != null)
+                {
+                    App.Servis.KnjigaDAO.Dodavanje_knjige(dijalog.Rezultat);
+                    OsveziTabelu("KnjigeGrid");
+                }
+            }
         }
 
         private void Izmeni_CanExecute(object sender, CanExecuteRoutedEventArgs e)
         {
             string tab = IzabraniTab();
-            e.CanExecute = tab == "Posetioci" || tab == "Autori";
+            e.CanExecute = tab == "Posetioci" || tab == "Autori" || tab == "Knjige";
         }
 
         private void Izmeni_Executed(object sender, ExecutedRoutedEventArgs e)
@@ -122,6 +132,21 @@ namespace GUI.Controls
                 {
                     App.Servis.AutorDAO.Izmena_autora(dijalog.Rezultat);
                     OsveziTabelu("AutoriGrid");
+                }
+            }
+            else if (IzabraniTab() == "Knjige")
+            {
+                if (Tabela("KnjigeGrid")?.SelectedItem is not Knjiga izabrana)
+                {
+                    MessageBox.Show("Izaberite knjigu u tabeli.", "Edit", MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+                KnjigaDijalog dijalog = new KnjigaDijalog(izabrana);
+                dijalog.Owner = Window.GetWindow(this);
+                if (dijalog.ShowDialog() == true && dijalog.Rezultat != null)
+                {
+                    App.Servis.KnjigaDAO.Izmena_knjige(dijalog.Rezultat);
+                    OsveziTabelu("KnjigeGrid");
                 }
             }
         }
