@@ -24,9 +24,13 @@
         <TabControl x:Name="GlavniTabControl">
             <TabItem Header="Posetioci">
                 <DataGrid x:Name="PosetiociGrid" AutoGenerateColumns="False"
-                          IsReadOnly="True" SelectionMode="Single">
+              IsReadOnly="True" SelectionMode="Single">
                     <DataGrid.Columns>
-                        
+                        <DataGridTextColumn Header="Broj članske karte" Binding="{Binding Broj_clanske_karte}"/>
+                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}"/>
+                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}"/>
+                        <DataGridTextColumn Header="Adresa" Binding="{Binding Adresa}"/>
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status_Posetioca}"/>
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
