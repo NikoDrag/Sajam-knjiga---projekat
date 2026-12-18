@@ -14,7 +14,7 @@
         <controls:MenuBar DockPanel.Dock="Top"/>
 
         <ToolBar DockPanel.Dock="Top">
-            
+           
         </ToolBar>
 
         <StatusBar DockPanel.Dock="Bottom">
