@@ -2,6 +2,7 @@ using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using Core.Models;
 using Core.Services;
 using GUI.Prozori;
 
@@ -25,10 +26,76 @@ namespace GUI.Controls
                 return;
             }
 
+            prozor.CommandBindings.Add(new CommandBinding(MeniKomande.Novi, Novi_Executed, Novi_CanExecute));
+            prozor.CommandBindings.Add(new CommandBinding(MeniKomande.Izmeni, Izmeni_Executed, Izmeni_CanExecute));
             prozor.CommandBindings.Add(new CommandBinding(MeniKomande.Sacuvaj, Sacuvaj_Executed));
             prozor.CommandBindings.Add(new CommandBinding(MeniKomande.OAplikaciji, OAplikaciji_Executed));
             povezano = true;
             CommandManager.InvalidateRequerySuggested();
+        }
+
+        private string IzabraniTab()
+        {
+            TabControl? tabovi = Window.GetWindow(this)?.FindName("GlavniTabControl") as TabControl;
+            TabItem? tab = tabovi?.SelectedItem as TabItem;
+            return tab?.Header as string ?? "";
+        }
+
+        private DataGrid? Tabela(string ime)
+        {
+            return Window.GetWindow(this)?.FindName(ime) as DataGrid;
+        }
+
+        private void OsveziTabelu(string ime)
+        {
+            DataGrid? tabela = Tabela(ime);
+            if (tabela != null && tabela.ItemsSource != null)
+            {
+                tabela.Items.Refresh();
+            }
+        }
+
+        private void Novi_CanExecute(object sender, CanExecuteRoutedEventArgs e)
+        {
+            e.CanExecute = IzabraniTab() == "Posetioci";
+        }
+
+        private void Novi_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (IzabraniTab() == "Posetioci")
+            {
+                PosetilacDijalog dijalog = new PosetilacDijalog();
+                dijalog.Owner = Window.GetWindow(this);
+                if (dijalog.ShowDialog() == true && dijalog.Rezultat != null)
+                {
+                    App.Servis.PosetilacDAO.Dodavanje_posetioca(dijalog.Rezultat);
+                    OsveziTabelu("PosetiociGrid");
+                }
+            }
+        }
+
+        private void Izmeni_CanExecute(object sender, CanExecuteRoutedEventArgs e)
+        {
+            e.CanExecute = IzabraniTab() == "Posetioci";
+        }
+
+        private void Izmeni_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (IzabraniTab() == "Posetioci")
+            {
+                if (Tabela("PosetiociGrid")?.SelectedItem is not Posetilac izabrani)
+                {
+                    MessageBox.Show("Izaberite posetioca u tabeli.", "Edit", MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+                PosetilacDijalog dijalog = new PosetilacDijalog(izabrani);
+                dijalog.Owner = Window.GetWindow(this);
+                if (dijalog.ShowDialog() == true && dijalog.Rezultat != null)
+                {
+                    App.Servis.PosetilacDAO.Izmena_posetioca(dijalog.Rezultat);
+                    OsveziTabelu("PosetiociGrid");
+                }
+            }
         }
 
         private void Sacuvaj_Executed(object sender, ExecutedRoutedEventArgs e)

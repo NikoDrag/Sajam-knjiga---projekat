@@ -1,4 +1,5 @@
 ﻿using System;
+using Core.Utils;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,7 +11,7 @@ namespace Core.DAO
 {
     public class KnjigaDAO
     {
-        private readonly string Putanja = "Podaci" + Path.DirectorySeparatorChar + "knjige.txt";
+        private readonly string Putanja = Path.Combine(Putanje.Podaci, "knjige.txt");
         private List<Knjiga> Knjige;
 
         public KnjigaDAO()

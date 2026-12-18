@@ -12,8 +12,7 @@ namespace Core.DAO
 {
     public class KupovinaDAO
     {
-        private readonly string Putanja = "Podaci" + Path.DirectorySeparatorChar
-        + "kupovine.txt";
+        private readonly string Putanja = Path.Combine(Putanje.Podaci, "kupovine.txt");
         private List<Kupovina> Kupovine;
 
         public KupovinaDAO()

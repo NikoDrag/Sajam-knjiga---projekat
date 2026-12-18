@@ -11,7 +11,7 @@ namespace Core.DAO
 {
     public class AutorDAO
     {
-        private readonly string Putanja = "Podaci" + Path.DirectorySeparatorChar + "autori.txt";
+        private readonly string Putanja = Path.Combine(Putanje.Podaci, "autori.txt");
         private List<Autor> Autori;
 
         public AutorDAO()

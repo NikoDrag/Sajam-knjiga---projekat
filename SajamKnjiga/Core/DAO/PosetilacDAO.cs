@@ -11,7 +11,7 @@ namespace Core.DAO
 {
     public class PosetilacDAO
     {
-        private readonly string Putanja = "Podaci" + Path.DirectorySeparatorChar + "posetioci.txt";
+        private readonly string Putanja = Path.Combine(Putanje.Podaci, "posetioci.txt");
         private List<Posetilac> Posetioci;
 
         public PosetilacDAO()
