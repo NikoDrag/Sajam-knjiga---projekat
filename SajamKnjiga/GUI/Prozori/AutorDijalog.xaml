@@ -1,0 +1,65 @@
+<Window x:Class="GUI.Prozori.AutorDijalog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Autor" Width="420" SizeToContent="Height"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Content="Broj lične karte:"/>
+        <TextBox Grid.Row="0" Grid.Column="1" x:Name="LicnaKartaBox" Margin="0,3"/>
+
+        <Label Grid.Row="1" Content="Ime:"/>
+        <TextBox Grid.Row="1" Grid.Column="1" x:Name="ImeBox" Margin="0,3"/>
+
+        <Label Grid.Row="2" Content="Prezime:"/>
+        <TextBox Grid.Row="2" Grid.Column="1" x:Name="PrezimeBox" Margin="0,3"/>
+
+        <Label Grid.Row="3" Content="Datum rođenja:"/>
+        <DatePicker Grid.Row="3" Grid.Column="1" x:Name="DatumPicker" Margin="0,3"/>
+
+        <Label Grid.Row="4" Content="Ulica:"/>
+        <TextBox Grid.Row="4" Grid.Column="1" x:Name="UlicaBox" Margin="0,3"/>
+
+        <Label Grid.Row="5" Content="Broj:"/>
+        <TextBox Grid.Row="5" Grid.Column="1" x:Name="BrojBox" Margin="0,3"/>
+
+        <Label Grid.Row="6" Content="Grad:"/>
+        <TextBox Grid.Row="6" Grid.Column="1" x:Name="GradBox" Margin="0,3"/>
+
+        <Label Grid.Row="7" Content="Država:"/>
+        <TextBox Grid.Row="7" Grid.Column="1" x:Name="DrzavaBox" Margin="0,3"/>
+
+        <Label Grid.Row="8" Content="Telefon:"/>
+        <TextBox Grid.Row="8" Grid.Column="1" x:Name="TelefonBox" Margin="0,3"/>
+
+        <Label Grid.Row="9" Content="Email:"/>
+        <TextBox Grid.Row="9" Grid.Column="1" x:Name="EmailBox" Margin="0,3"/>
+
+        <Label Grid.Row="10" Content="Godine iskustva:"/>
+        <TextBox Grid.Row="10" Grid.Column="1" x:Name="IskustvoBox" Margin="0,3"/>
+
+        <StackPanel Grid.Row="11" Grid.ColumnSpan="2" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Potvrdi" Width="80" Margin="0,0,8,0" IsDefault="True" Click="Potvrdi_Click"/>
+            <Button Content="Odustani" Width="80" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

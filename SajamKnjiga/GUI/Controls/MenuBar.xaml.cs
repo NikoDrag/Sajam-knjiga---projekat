@@ -57,12 +57,14 @@ namespace GUI.Controls
 
         private void Novi_CanExecute(object sender, CanExecuteRoutedEventArgs e)
         {
-            e.CanExecute = IzabraniTab() == "Posetioci";
+            string tab = IzabraniTab();
+            e.CanExecute = tab == "Posetioci" || tab == "Autori";
         }
 
         private void Novi_Executed(object sender, ExecutedRoutedEventArgs e)
         {
-            if (IzabraniTab() == "Posetioci")
+            string tab = IzabraniTab();
+            if (tab == "Posetioci")
             {
                 PosetilacDijalog dijalog = new PosetilacDijalog();
                 dijalog.Owner = Window.GetWindow(this);
@@ -72,11 +74,22 @@ namespace GUI.Controls
                     OsveziTabelu("PosetiociGrid");
                 }
             }
+            else if (tab == "Autori")
+            {
+                AutorDijalog dijalog = new AutorDijalog();
+                dijalog.Owner = Window.GetWindow(this);
+                if (dijalog.ShowDialog() == true && dijalog.Rezultat != null)
+                {
+                    App.Servis.AutorDAO.Dodavanje_autora(dijalog.Rezultat);
+                    OsveziTabelu("AutoriGrid");
+                }
+            }
         }
 
         private void Izmeni_CanExecute(object sender, CanExecuteRoutedEventArgs e)
         {
-            e.CanExecute = IzabraniTab() == "Posetioci";
+            string tab = IzabraniTab();
+            e.CanExecute = tab == "Posetioci" || tab == "Autori";
         }
 
         private void Izmeni_Executed(object sender, ExecutedRoutedEventArgs e)
@@ -94,6 +107,21 @@ namespace GUI.Controls
                 {
                     App.Servis.PosetilacDAO.Izmena_posetioca(dijalog.Rezultat);
                     OsveziTabelu("PosetiociGrid");
+                }
+            }
+            else if (IzabraniTab() == "Autori")
+            {
+                if (Tabela("AutoriGrid")?.SelectedItem is not Autor izabrani)
+                {
+                    MessageBox.Show("Izaberite autora u tabeli.", "Edit", MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+                AutorDijalog dijalog = new AutorDijalog(izabrani);
+                dijalog.Owner = Window.GetWindow(this);
+                if (dijalog.ShowDialog() == true && dijalog.Rezultat != null)
+                {
+                    App.Servis.AutorDAO.Izmena_autora(dijalog.Rezultat);
+                    OsveziTabelu("AutoriGrid");
                 }
             }
         }
