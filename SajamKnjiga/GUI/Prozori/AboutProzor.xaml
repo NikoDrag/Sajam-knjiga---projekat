@@ -1,0 +1,25 @@
+<Window x:Class="GUI.Prozori.AboutProzor"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About" Width="460" SizeToContent="Height"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <StackPanel Margin="20">
+        <TextBlock Text="Sajam knjiga" FontSize="22" FontWeight="Bold"/>
+        <TextBlock Text="Verzija 1.0" Margin="0,2,0,12" Foreground="Gray"/>
+
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,16"
+                   Text="Aplikacija za upravljanje sajmom knjiga. Omogućava evidenciju posetilaca, knjiga, autora i izdavača, kao i praćenje kupovina i liste želja posetilaca."/>
+
+        <TextBlock Text="Autori" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,6"/>
+
+        <TextBlock Text="Marko Katic" FontWeight="SemiBold"/>
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10"
+                   Text="Profesionalni podvodni varilac"/>
+
+        <TextBlock Text="Nikola Dragic" FontWeight="SemiBold"/>
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,16"
+                   Text="Direktor operacija za hidrataciju i odmašćivanje"/>
+
+        <Button Content="OK" Width="80" HorizontalAlignment="Right" IsDefault="True" IsCancel="True"/>
+    </StackPanel>
+</Window>
