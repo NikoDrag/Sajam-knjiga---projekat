@@ -1,0 +1,55 @@
+<UserControl x:Class="GUI.Controls.AlatnaTraka"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:GUI.Controls">
+
+    <UserControl.Resources>
+        <Style x:Key="IkonaDugme" TargetType="Button" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+            <Setter Property="Width" Value="32"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="ToolTipService.ShowOnDisabled" Value="True"/>
+        </Style>
+        <Style x:Key="Ikona" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Resources>
+
+    <ToolBarTray IsLocked="True">
+        <ToolBar Band="0" BandIndex="0" ToolBarTray.IsLocked="True">
+
+            <Button x:Name="NoviDugme" Style="{StaticResource IkonaDugme}"
+                    Command="{x:Static controls:MeniKomande.Novi}"
+                    ToolTip="New - dodavanje novog entiteta (Ctrl+N)">
+                <TextBlock Style="{StaticResource Ikona}" Text="&#xE710;"/>
+            </Button>
+
+            <Button x:Name="IzmeniDugme" Style="{StaticResource IkonaDugme}"
+                    Command="{x:Static controls:MeniKomande.Izmeni}"
+                    ToolTip="Edit - izmena označenog entiteta (Ctrl+E)">
+                <TextBlock Style="{StaticResource Ikona}" Text="&#xE70F;"/>
+            </Button>
+
+            <Button x:Name="ObrisiDugme" Style="{StaticResource IkonaDugme}"
+                    Command="{x:Static controls:MeniKomande.Obrisi}"
+                    ToolTip="Delete - brisanje označenog entiteta (Del)">
+                <TextBlock Style="{StaticResource Ikona}" Text="&#xE74D;"/>
+            </Button>
+
+            <Separator/>
+
+            <TextBox x:Name="PretragaTekst" Width="220" VerticalContentAlignment="Center"
+                     ToolTip="Kriterijum pretrage (Ctrl+F za fokus, Enter za pretragu)"
+                     KeyDown="PretragaTekst_KeyDown"/>
+
+            <Button x:Name="PretragaDugme" Style="{StaticResource IkonaDugme}"
+                    Command="{x:Static controls:MeniKomande.Pretrazi}"
+                    ToolTip="Search - pretraga aktivnog taba (Ctrl+F)">
+                <TextBlock Style="{StaticResource Ikona}" Text="&#xE721;"/>
+            </Button>
+
+        </ToolBar>
+    </ToolBarTray>
+</UserControl>

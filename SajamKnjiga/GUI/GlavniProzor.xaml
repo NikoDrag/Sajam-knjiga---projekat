@@ -13,9 +13,7 @@
     <DockPanel>
         <controls:MenuBar DockPanel.Dock="Top"/>
 
-        <ToolBar DockPanel.Dock="Top">
-           
-        </ToolBar>
+        <controls:AlatnaTraka x:Name="Alatke" DockPanel.Dock="Top"/>
 
         <StatusBar DockPanel.Dock="Bottom">
             

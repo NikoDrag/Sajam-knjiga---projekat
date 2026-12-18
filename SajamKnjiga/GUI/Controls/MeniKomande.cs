@@ -17,7 +17,8 @@ namespace GUI.Controls
         public static readonly RoutedUICommand Izmeni = Napravi("Edit", "Izmeni", new KeyGesture(Key.E, ModifierKeys.Control));
         public static readonly RoutedUICommand Obrisi = Napravi("Delete", "Obrisi", new KeyGesture(Key.Delete));
 
-        public static readonly RoutedUICommand OAplikaciji = Napravi("About", "OAplikaciji", new KeyGesture(Key.F1));
+        public static readonly RoutedUICommand Pretrazi = Napravi("Search", "Pretrazi", new KeyGesture(Key.F, ModifierKeys.Control));
+        public static readonly RoutedUICommand OAplikaciji = Napravi("About", "O Aplikaciji", new KeyGesture(Key.F1));
 
         private static RoutedUICommand Napravi(string tekst, string ime, KeyGesture? precica)
         {
