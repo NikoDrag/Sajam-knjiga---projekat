@@ -29,6 +29,7 @@ namespace GUI.Controls
             prozor.CommandBindings.Add(new CommandBinding(MeniKomande.Novi, Novi_Executed, Novi_CanExecute));
             prozor.CommandBindings.Add(new CommandBinding(MeniKomande.Izmeni, Izmeni_Executed, Izmeni_CanExecute));
             prozor.CommandBindings.Add(new CommandBinding(MeniKomande.Obrisi, Obrisi_Executed, Obrisi_CanExecute));
+            prozor.CommandBindings.Add(new CommandBinding(MeniKomande.OtvoriIzdavace, OtvoriIzdavace_Executed));
             prozor.CommandBindings.Add(new CommandBinding(MeniKomande.Sacuvaj, Sacuvaj_Executed));
             prozor.CommandBindings.Add(new CommandBinding(MeniKomande.OAplikaciji, OAplikaciji_Executed));
             povezano = true;
@@ -225,6 +226,14 @@ namespace GUI.Controls
             {
                 MessageBox.Show("Greška pri čuvanju: " + ex.Message, "Save", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+
+        private void OtvoriIzdavace_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            IzdavaciProzor izdavaci = new IzdavaciProzor();
+            izdavaci.Owner = Window.GetWindow(this);
+            izdavaci.ShowDialog();
+            OsveziTabelu("KnjigeGrid");
         }
 
         private void OAplikaciji_Executed(object sender, ExecutedRoutedEventArgs e)

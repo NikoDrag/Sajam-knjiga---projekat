@@ -1,0 +1,33 @@
+<Window x:Class="GUI.Prozori.IzdavaciProzor"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Izdavači" Width="560" Height="380"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <DockPanel Margin="12">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Dodaj" Width="80" Margin="0,0,8,0" Click="Dodaj_Click"/>
+            <Button Content="Izmeni" Width="80" Margin="0,0,8,0" Click="Izmeni_Click"/>
+            <Button Content="Obriši" Width="80" Margin="0,0,8,0" Click="Obrisi_Click"/>
+            <Button Content="Zatvori" Width="80" IsCancel="True"/>
+        </StackPanel>
+
+        <DataGrid x:Name="IzdavaciGrid" AutoGenerateColumns="False"
+                  IsReadOnly="True" SelectionMode="Single"
+                  MouseDoubleClick="IzdavaciGrid_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Šifra" Binding="{Binding Sifra}" Width="Auto"/>
+                <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="*"/>
+                <DataGridTextColumn Header="Šef" Width="*">
+                    <DataGridTextColumn.Binding>
+                        <MultiBinding StringFormat="{}{0} {1}">
+                            <Binding Path="Sef_izdavaca.Ime" FallbackValue="" TargetNullValue=""/>
+                            <Binding Path="Sef_izdavaca.Prezime" FallbackValue="" TargetNullValue=""/>
+                        </MultiBinding>
+                    </DataGridTextColumn.Binding>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Broj knjiga" Binding="{Binding Spisak_knjiga.Count}" Width="Auto"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>
