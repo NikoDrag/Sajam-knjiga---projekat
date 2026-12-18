@@ -28,6 +28,7 @@ namespace GUI.Controls
 
             prozor.CommandBindings.Add(new CommandBinding(MeniKomande.Novi, Novi_Executed, Novi_CanExecute));
             prozor.CommandBindings.Add(new CommandBinding(MeniKomande.Izmeni, Izmeni_Executed, Izmeni_CanExecute));
+            prozor.CommandBindings.Add(new CommandBinding(MeniKomande.Obrisi, Obrisi_Executed, Obrisi_CanExecute));
             prozor.CommandBindings.Add(new CommandBinding(MeniKomande.Sacuvaj, Sacuvaj_Executed));
             prozor.CommandBindings.Add(new CommandBinding(MeniKomande.OAplikaciji, OAplikaciji_Executed));
             povezano = true;
@@ -146,6 +147,63 @@ namespace GUI.Controls
                 if (dijalog.ShowDialog() == true && dijalog.Rezultat != null)
                 {
                     App.Servis.KnjigaDAO.Izmena_knjige(dijalog.Rezultat);
+                    OsveziTabelu("KnjigeGrid");
+                }
+            }
+        }
+
+        private void Obrisi_CanExecute(object sender, CanExecuteRoutedEventArgs e)
+        {
+            string tab = IzabraniTab();
+            e.CanExecute = tab == "Posetioci" || tab == "Autori" || tab == "Knjige";
+        }
+
+        private bool PotvrdiBrisanje(string sta)
+        {
+            MessageBoxResult odgovor = MessageBox.Show("Da li ste sigurni da želite da obrišete " + sta + "?",
+                "Delete", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
+            return odgovor == MessageBoxResult.Yes;
+        }
+
+        private void Obrisi_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            string tab = IzabraniTab();
+            if (tab == "Posetioci")
+            {
+                if (Tabela("PosetiociGrid")?.SelectedItem is not Posetilac p)
+                {
+                    MessageBox.Show("Izaberite posetioca u tabeli.", "Delete", MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+                if (PotvrdiBrisanje("posetioca " + p.Ime + " " + p.Prezime))
+                {
+                    App.Servis.Obrisi_posetioca(p.Broj_clanske_karte);
+                    OsveziTabelu("PosetiociGrid");
+                }
+            }
+            else if (tab == "Autori")
+            {
+                if (Tabela("AutoriGrid")?.SelectedItem is not Autor a)
+                {
+                    MessageBox.Show("Izaberite autora u tabeli.", "Delete", MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+                if (PotvrdiBrisanje("autora " + a.Ime + " " + a.Prezime))
+                {
+                    App.Servis.Obrisi_autora(a.Broj_licne_karte);
+                    OsveziTabelu("AutoriGrid");
+                }
+            }
+            else if (tab == "Knjige")
+            {
+                if (Tabela("KnjigeGrid")?.SelectedItem is not Knjiga k)
+                {
+                    MessageBox.Show("Izaberite knjigu u tabeli.", "Delete", MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+                if (PotvrdiBrisanje("knjigu " + k.Naziv))
+                {
+                    App.Servis.Obrisi_knjigu(k.ISBN);
                     OsveziTabelu("KnjigeGrid");
                 }
             }
