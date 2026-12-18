@@ -1,0 +1,28 @@
+<UserControl x:Class="GUI.Controls.MenuBar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ 
+    <Menu>
+        <MenuItem Header="_File">
+            <MenuItem x:Name="NewItem" Header="_New"/>
+            <MenuItem x:Name="SaveItem" Header="_Save"/>
+            <MenuItem x:Name="OpenItem" Header="_Open">
+                <MenuItem x:Name="OpenPosetiociItem" Header="_Posetioci"/>
+                <MenuItem x:Name="OpenKnjigeItem" Header="_Knjige"/>
+                <MenuItem x:Name="OpenAutoriItem" Header="_Autori"/>
+                <MenuItem x:Name="OpenIzdavaciItem" Header="_Izdavači"/>
+            </MenuItem>
+            <Separator/>
+            <MenuItem x:Name="CloseItem" Header="_Close"/>
+        </MenuItem>
+
+        <MenuItem Header="_Edit">
+            <MenuItem x:Name="EditItem" Header="_Edit"/>
+            <MenuItem x:Name="DeleteItem" Header="_Delete"/>
+        </MenuItem>
+
+        <MenuItem Header="_Help">
+            <MenuItem x:Name="AboutItem" Header="_About"/>
+        </MenuItem>
+    </Menu>
+</UserControl>
