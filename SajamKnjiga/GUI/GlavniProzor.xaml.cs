@@ -15,9 +15,6 @@ using System.Windows.Shapes;
 
 namespace GUI
 {
-    /// <summary>
-    /// Glavni prozor aplikacije (#glavni_prozor)
-    /// </summary>
     public partial class GlavniProzor : Window
     {
         public GlavniProzor()
@@ -26,6 +23,38 @@ namespace GUI
             Width = SystemParameters.PrimaryScreenWidth * 0.75;
             Height = SystemParameters.PrimaryScreenHeight * 0.75;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        }
+
+        private void OtvoriPosetioce_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            PrikaziTab("Posetioci");
+        }
+
+        private void OtvoriKnjige_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            PrikaziTab("Knjige");
+        }
+
+        private void OtvoriAutore_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            PrikaziTab("Autori");
+        }
+
+        private void Zatvori_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            Close();
+        }
+
+        private void PrikaziTab(string naziv)
+        {
+            foreach (TabItem tab in GlavniTabControl.Items)
+            {
+                if (tab.Header as string == naziv)
+                {
+                    GlavniTabControl.SelectedItem = tab;
+                    return;
+                }
+            }
         }
     }
 }

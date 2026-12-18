@@ -3,6 +3,13 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:GUI.Controls"
         Title="Sajam knjiga" WindowStartupLocation="CenterScreen">
+    <Window.CommandBindings>
+        <CommandBinding Command="{x:Static controls:MeniKomande.OtvoriPosetioce}" Executed="OtvoriPosetioce_Executed"/>
+        <CommandBinding Command="{x:Static controls:MeniKomande.OtvoriKnjige}" Executed="OtvoriKnjige_Executed"/>
+        <CommandBinding Command="{x:Static controls:MeniKomande.OtvoriAutore}" Executed="OtvoriAutore_Executed"/>
+        <CommandBinding Command="{x:Static controls:MeniKomande.Zatvori}" Executed="Zatvori_Executed"/>
+    </Window.CommandBindings>
+
     <DockPanel>
         <controls:MenuBar DockPanel.Dock="Top"/>
 
