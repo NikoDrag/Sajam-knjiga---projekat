@@ -23,6 +23,7 @@ namespace GUI
             Width = SystemParameters.PrimaryScreenWidth * 0.75;
             Height = SystemParameters.PrimaryScreenHeight * 0.75;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            PosetiociGrid.ItemsSource = App.Servis.PosetilacDAO.Prikaz_posetilaca();
             AutoriGrid.ItemsSource = App.Servis.AutorDAO.Prikaz_autora();
             KnjigeGrid.ItemsSource = App.Servis.KnjigaDAO.Prikaz_knjiga();
             
