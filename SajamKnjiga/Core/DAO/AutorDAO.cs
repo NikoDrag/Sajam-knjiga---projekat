@@ -1,4 +1,5 @@
 ﻿using System;
+using Core.Utils;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -53,7 +54,7 @@ namespace Core.DAO
                 Autor A = new Autor(
                     delovi[1],
                     delovi[2],
-                    delovi[3],
+                    DatumHelper.Parsiraj(delovi[3]),
                     adresa,
                     delovi[5],
                     delovi[6],
@@ -103,7 +104,7 @@ namespace Core.DAO
                     : ",,,";
 
                 string linija = a.Broj_licne_karte + "|" + a.Ime + "|" + a.Prezime + "|" +
-                                a.Datum_rodjenja + "|" + adresa_tekst + "|" + a.Telefon + "|" +
+                                DatumHelper.UString(a.Datum_rodjenja) + "|" + adresa_tekst + "|" + a.Telefon + "|" +
                                 a.Email + "|" + a.Godine_iskustva + "|" + knjige_tekst;
 
                 linije.Add(linija);

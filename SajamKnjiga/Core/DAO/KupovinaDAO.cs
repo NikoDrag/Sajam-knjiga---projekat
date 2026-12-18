@@ -1,5 +1,6 @@
 ﻿using Core.Models;
 using System;
+using Core.Utils;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -42,7 +43,7 @@ namespace Core.DAO
                 Kupovina K = new Kupovina(
                     posetilac,
                     knjiga,
-                    delovi[2],
+                    DatumHelper.Parsiraj(delovi[2]),
                     int.Parse(delovi[3]),
                     delovi[4]
                 );
@@ -76,7 +77,7 @@ namespace Core.DAO
                 }
 
                 string linija = clanska_karta + "|" + isbn_knjige + "|" +
-                k.Datum_kupovine + "|" + k.Ocena + "|" + k.Komentar;
+                DatumHelper.UString(k.Datum_kupovine) + "|" + k.Ocena + "|" + k.Komentar;
 
                 linije.Add(linija);
             }
@@ -95,14 +96,14 @@ namespace Core.DAO
             return Kupovine;
         }
 
-        public Kupovina Pronadji_kupovinu(string clanska_karta, string isbn_knjige, string datum)
+        public Kupovina Pronadji_kupovinu(string clanska_karta, string isbn_knjige, DateTime datum)
         {
             foreach (Kupovina k in Kupovine)
             {
                 if (k.Posetilac != null && k.Knjiga != null &&
                     k.Posetilac.Broj_clanske_karte == clanska_karta &&
                     k.Knjiga.ISBN == isbn_knjige &&
-                    k.Datum_kupovine == datum)
+                    k.Datum_kupovine.Date == datum.Date)
                 {
                     return k;
                 }
@@ -111,7 +112,7 @@ namespace Core.DAO
         }
 
 
-        public void Ponistavanje_kupovine(string clanska_karta, string isbn_knjige, string datum)
+        public void Ponistavanje_kupovine(string clanska_karta, string isbn_knjige, DateTime datum)
         {
             //ova funkcija se koristi za brisanje instance kupovina
             Kupovina postojeca = Pronadji_kupovinu(clanska_karta, isbn_knjige, datum);

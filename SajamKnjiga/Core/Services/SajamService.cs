@@ -1,4 +1,5 @@
 ﻿using System;
+using Core.Utils;
 using System.Collections.Generic;
 using System.Linq;
 using Core.Models;
@@ -125,7 +126,7 @@ namespace Core.Services
             }
         }
 
-        public Kupovina Kupi_knjigu(string broj_clanske_karte, string isbn, string datum, int ocena, string komentar)
+        public Kupovina Kupi_knjigu(string broj_clanske_karte, string isbn, DateTime datum, int ocena, string komentar)
         {
             Posetilac p = PosetilacDAO.Pronadji_posetioca(broj_clanske_karte);
             Knjiga k = KnjigaDAO.Pronadji_knjigu(isbn);
@@ -149,7 +150,7 @@ namespace Core.Services
             return nova;
         }
 
-        public bool Izmeni_kupovinu(string karta, string isbn, string datum, int ocena, string komentar)
+        public bool Izmeni_kupovinu(string karta, string isbn, DateTime datum, int ocena, string komentar)
         {
             Kupovina kup = KupovinaDAO.Pronadji_kupovinu(karta, isbn, datum);
             if (kup == null)
@@ -277,7 +278,7 @@ namespace Core.Services
             return true;
         }
 
-        public bool Obrisi_kupovinu(string karta, string isbn, string datum)
+        public bool Obrisi_kupovinu(string karta, string isbn, DateTime datum)
         {
             Kupovina kup = KupovinaDAO.Pronadji_kupovinu(karta, isbn, datum);
             if (kup == null)

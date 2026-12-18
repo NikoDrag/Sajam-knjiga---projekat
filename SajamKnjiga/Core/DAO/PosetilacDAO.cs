@@ -1,4 +1,5 @@
 ﻿using System;
+using Core.Utils;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -40,7 +41,7 @@ namespace Core.DAO
                 Posetilac P = new Posetilac(
                     delovi[1],
                     delovi[2],
-                    delovi[3],
+                    DatumHelper.Parsiraj(delovi[3]),
                     adresa,
                     delovi[8],
                     delovi[9],
@@ -119,7 +120,7 @@ namespace Core.DAO
                 }
 
                 string linija = p.Broj_clanske_karte + "|" + p.Ime + "|" +
-                p.Prezime + "|" + p.Datum_rodjenja + "|" + ulica + "|" + broj + "|" +
+                p.Prezime + "|" + DatumHelper.UString(p.Datum_rodjenja) + "|" + ulica + "|" + broj + "|" +
                 grad + "|" + drzava + "|" + p.Kontakt_telefon + "|" +
                 p.Email + "|" + p.Trenutna_godina_clanstva + "|" +
                 p.Status_Posetioca + "|" + p.Prosecna_ocena_recenzija + "|" + zelje_tekst;

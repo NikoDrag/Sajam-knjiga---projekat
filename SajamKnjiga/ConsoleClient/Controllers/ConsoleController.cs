@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Core.Models;
 using Core.Services;
+using Core.Utils;
 
 namespace ConsoleClient.Controllers
 {
@@ -248,6 +249,35 @@ namespace ConsoleClient.Controllers
 
         
 
+        private DateTime CitajDatum()
+        {
+            while (true)
+            {
+                if (DatumHelper.PokusajParsiranje(Console.ReadLine(), out DateTime datum))
+                {
+                    return datum;
+                }
+                Console.WriteLine("Datum nije ispravan, unesite u formatu dd.MM.yyyy:");
+            }
+        }
+
+        private DateTime CitajIzmenuDatuma(DateTime trenutno)
+        {
+            while (true)
+            {
+                string unos = Console.ReadLine();
+                if (string.IsNullOrWhiteSpace(unos))
+                {
+                    return trenutno;
+                }
+                if (DatumHelper.PokusajParsiranje(unos, out DateTime datum))
+                {
+                    return datum;
+                }
+                Console.WriteLine("Datum nije ispravan, unesite u formatu dd.MM.yyyy:");
+            }
+        }
+
         private string CitajIzmenu(string trenutno)
         {
             string unos = Console.ReadLine();
@@ -330,8 +360,8 @@ namespace ConsoleClient.Controllers
             string ime = Console.ReadLine();
             Console.Write("Prezime: ");
             string prezime = Console.ReadLine();
-            Console.Write("Datum rodjenja: ");
-            string datum = Console.ReadLine();
+            Console.Write("Datum rodjenja (dd.MM.yyyy): ");
+            DateTime datum = CitajDatum();
             Adresa adresa = UnesiAdresu();
             Console.Write("Telefon: ");
             string tel = Console.ReadLine();
@@ -362,8 +392,8 @@ namespace ConsoleClient.Controllers
             postojeci.Ime = CitajIzmenu(postojeci.Ime);
             Console.Write("Novo prezime: ");
             postojeci.Prezime = CitajIzmenu(postojeci.Prezime);
-            Console.WriteLine("Unesite novi datum rodjena:");
-            postojeci.Datum_rodjenja = CitajIzmenu(postojeci.Datum_rodjenja);
+            Console.Write("Novi datum rodjenja (dd.MM.yyyy, Enter ostavlja staro): ");
+            postojeci.Datum_rodjenja = CitajIzmenuDatuma(postojeci.Datum_rodjenja);
             Console.WriteLine("Unesite novu adresu:");
             postojeci.Adresa = IzmeniAdresu(postojeci.Adresa);
             Console.Write("Novi telefon: ");
@@ -486,7 +516,7 @@ namespace ConsoleClient.Controllers
             {
                 if (kup.Knjiga != null)
                 {
-                    Console.WriteLine($"{kup.Knjiga.Naziv} ({kup.Knjiga.ISBN}) | Datum: {kup.Datum_kupovine} | Ocena: {kup.Ocena} | Komentar: {kup.Komentar}");
+                    Console.WriteLine($"{kup.Knjiga.Naziv} ({kup.Knjiga.ISBN}) | Datum: {DatumHelper.UString(kup.Datum_kupovine)} | Ocena: {kup.Ocena} | Komentar: {kup.Komentar}");
                 }
             }
         }
@@ -653,8 +683,8 @@ namespace ConsoleClient.Controllers
             string karta = Console.ReadLine();
             Console.Write("ISBN knjige: ");
             string isbn = Console.ReadLine();
-            Console.Write("Datum kupovine (npr. 16.11.2026): ");
-            string datum = Console.ReadLine();
+            Console.Write("Datum kupovine (dd.MM.yyyy, npr. 16.11.2026): ");
+            DateTime datum = CitajDatum();
             Console.Write("Ocena (1-5): ");
             int ocena = CitajBroj(1, 5); //int.Parse(Console.ReadLine());
             Console.Write("Komentar: ");
@@ -704,8 +734,8 @@ namespace ConsoleClient.Controllers
             string ime = Console.ReadLine();
             Console.Write("Prezime: ");
             string prezime = Console.ReadLine();
-            Console.Write("Datum rodjenja: ");
-            string datum = Console.ReadLine();
+            Console.Write("Datum rodjenja (dd.MM.yyyy): ");
+            DateTime datum = CitajDatum();
             Adresa adresa = UnesiAdresu();
             Console.Write("Telefon: ");
             string tel = Console.ReadLine();
@@ -749,8 +779,8 @@ namespace ConsoleClient.Controllers
             postojeci.Ime = CitajIzmenu(postojeci.Ime);
             Console.Write("Novo prezime: ");
             postojeci.Prezime = CitajIzmenu(postojeci.Prezime);
-            Console.WriteLine("Unesite novi datum rodjena:");
-            postojeci.Datum_rodjenja = CitajIzmenu(postojeci.Datum_rodjenja);
+            Console.Write("Novi datum rodjenja (dd.MM.yyyy, Enter ostavlja staro): ");
+            postojeci.Datum_rodjenja = CitajIzmenuDatuma(postojeci.Datum_rodjenja);
             postojeci.Adresa = IzmeniAdresu(postojeci.Adresa);
             Console.Write("Novi telefon: ");
             postojeci.Telefon = CitajIzmenu(postojeci.Telefon);
@@ -932,7 +962,7 @@ namespace ConsoleClient.Controllers
 
             foreach (Autor a in autori)
             {
-                Console.WriteLine("   - " + a.Ime + " " + a.Prezime + ", " + a.Datum_rodjenja + ", " + a.Adresa + ", " + a.Telefon + ", " + a.Email);
+                Console.WriteLine("   - " + a.Ime + " " + a.Prezime + ", " + DatumHelper.UString(a.Datum_rodjenja) + ", " + a.Adresa + ", " + a.Telefon + ", " + a.Email);
             }
         }
 
@@ -986,8 +1016,8 @@ namespace ConsoleClient.Controllers
             string karta = Console.ReadLine();
             Console.Write("ISBN knjige: "); 
             string isbn = Console.ReadLine();
-            Console.Write("Datum kupovine: "); 
-            string datum = Console.ReadLine();
+            Console.Write("Datum kupovine (dd.MM.yyyy): "); 
+            DateTime datum = CitajDatum();
 
             Kupovina k = sajamService.KupovinaDAO.Pronadji_kupovinu(karta, isbn, datum);
             if (k == null) 
@@ -1008,8 +1038,8 @@ namespace ConsoleClient.Controllers
             string karta = Console.ReadLine();
             Console.Write("ISBN knjige: ");
             string isbn = Console.ReadLine();
-            Console.Write("Datum kupovine: ");
-            string datum = Console.ReadLine();
+            Console.Write("Datum kupovine (dd.MM.yyyy): ");
+            DateTime datum = CitajDatum();
             Console.WriteLine(sajamService.Obrisi_kupovinu(karta, isbn, datum) ? "Kupovina obrisana." : "Kupovina nije pronadjena.");
         }
 

@@ -1,4 +1,5 @@
 ﻿using System;
+using Core.Utils;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -13,7 +14,7 @@ namespace Core.Models
             { get; set; }
         public Knjiga Knjiga
         { get; set; }
-        public string Datum_kupovine
+        public DateTime Datum_kupovine
         { get; set; }
         public float Ocena
         { get; set; }
@@ -24,7 +25,7 @@ namespace Core.Models
         {
        
         }
-        public Kupovina(Posetilac posetilac, Knjiga knjiga, string datum_kupovine,
+        public Kupovina(Posetilac posetilac, Knjiga knjiga, DateTime datum_kupovine,
             float ocena,string komentar)
         {
             Posetilac = posetilac;
@@ -36,7 +37,7 @@ namespace Core.Models
 
         public override string ToString()
         {
-            return Posetilac + ", " + Knjiga + ", " + Datum_kupovine + ", " +
+            return Posetilac + ", " + Knjiga + ", " + DatumHelper.UString(Datum_kupovine) + ", " +
                    Ocena + ", " + Komentar;
         }
     }

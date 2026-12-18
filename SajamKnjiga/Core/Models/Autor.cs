@@ -1,4 +1,5 @@
 ﻿using System;
+using Core.Utils;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,7 +11,7 @@ namespace Core.Models
     {
         public string Ime { get; set; }
         public string Prezime { get; set; }
-        public string Datum_rodjenja { get; set; }
+        public DateTime Datum_rodjenja { get; set; }
         public Adresa Adresa { get; set; }
         public string Telefon { get; set; }
         public string Email { get; set; }
@@ -23,7 +24,7 @@ namespace Core.Models
             Knjige = new List<Knjiga>();
         }
 
-        public Autor(string ime, string prezime, string datum_rodjenja, Adresa adresa, string telefon, string email, string broj_licne_karte, int godine_iskustva, List<Knjiga> knjige)
+        public Autor(string ime, string prezime, DateTime datum_rodjenja, Adresa adresa, string telefon, string email, string broj_licne_karte, int godine_iskustva, List<Knjiga> knjige)
         {
             Ime = ime;
             Prezime = prezime;
@@ -38,7 +39,7 @@ namespace Core.Models
 
         public override string ToString()
         {
-            return Ime + ", " + Prezime + ", " + Datum_rodjenja + ", " + Adresa + ", " +
+            return Ime + ", " + Prezime + ", " + DatumHelper.UString(Datum_rodjenja) + ", " + Adresa + ", " +
                    Telefon + ", " + Email + ", " + Broj_licne_karte + ", " + Godine_iskustva;
         }
     }
