@@ -15,9 +15,7 @@
 
         <controls:AlatnaTraka x:Name="Alatke" DockPanel.Dock="Top"/>
 
-        <StatusBar DockPanel.Dock="Bottom">
-            
-        </StatusBar>
+        <controls:StatusnaTraka DockPanel.Dock="Bottom"/>
 
         <TabControl x:Name="GlavniTabControl">
             <TabItem Header="Posetioci">
