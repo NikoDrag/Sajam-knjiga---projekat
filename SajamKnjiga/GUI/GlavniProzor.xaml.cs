@@ -27,6 +27,7 @@ namespace GUI
             AutoriGrid.ItemsSource = App.Servis.AutorDAO.Prikaz_autora();
             KnjigeGrid.ItemsSource = App.Servis.KnjigaDAO.Prikaz_knjiga();
             
+            
         }
 
         private void OtvoriPosetioce_Executed(object sender, ExecutedRoutedEventArgs e)
