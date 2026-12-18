@@ -1,8 +1,8 @@
-A-1001|Milan|Petrović|12.03.1968|Bulevar oslobođenja,45,Novi Sad,Srbija|0641234567|milan.petrovic@mail.rs|22|978-86-001-0001;978-86-001-0002
+A-1001|Milan|Petrović|12.03.1968|Bulevar oslobođenja,45,Novi Sad,Srbija|0641234567|milan.petrovic@mail.rs|22|978-86-001-0002
 A-1002|Jelena|Marković|04.07.1985|Njegoševa,12,Beograd,Srbija|0652345678|jelena.markovic@mail.rs|9|978-86-001-0003
-A-1003|Dragan|Ilić|23.11.1959|Kralja Petra,8,Niš,Srbija|0633456789|dragan.ilic@mail.rs|31|978-86-001-0004;978-86-001-0005
+A-1003|Dragan|Ilić|23.11.1959|Kralja Petra,8,Niš,Srbija|0633456789|dragan.ilic@mail.rs|31|978-86-001-0004
 A-1004|Ana|Stojanović|15.01.1992|Futoška,101,Novi Sad,Srbija|0614567890|ana.stojanovic@mail.rs|4|978-86-001-0006
-A-1005|Nikola|Jovanović|30.05.1978|Karađorđeva,3,Kragujevac,Srbija|0625678901|nikola.jovanovic@mail.rs|15|978-86-001-0007;978-86-001-0008
+A-1005|Nikola|Jovanović|30.05.1978|Karađorđeva,3,Kragujevac,Srbija|0625678901|nikola.jovanovic@mail.rs|15|978-86-001-0008
 A-1006|Marija|Đorđević|09.09.1981|Svetog Save,27,Subotica,Srbija|0646789012|marija.djordjevic@mail.rs|12|978-86-001-0009;978-86-001-0010
 A-1007|Stefan|Nikolić|18.02.1995|Zmaj Jovina,5,Novi Sad,Srbija|0657890123|stefan.nikolic@mail.rs|2|978-86-001-0011
 A-1008|Ivana|Pavlović|27.08.1973|Cara Dušana,64,Beograd,Srbija|0638901234|ivana.pavlovic@mail.rs|18|978-86-001-0012;978-86-001-0003
