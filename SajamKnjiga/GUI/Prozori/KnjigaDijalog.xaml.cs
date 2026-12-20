@@ -51,7 +51,9 @@ namespace GUI.Prozori
 
         private void OsveziDugme()
         {
-            PotvrdiDugme.IsEnabled = NadjiGresku() == null;
+            string greska = NadjiGresku();
+            PotvrdiDugme.IsEnabled = greska == null;
+            PotvrdiDugme.ToolTip = greska;
         }
 
         private string NadjiGresku()
