@@ -10,7 +10,7 @@ namespace GUI.Controls
         private bool povezano = false;
 
         //Pojavljuje se kada kliknes pretragu.
-        public event EventHandler<string>? PretragaPokrenuta;
+        public event EventHandler<string> PretragaPokrenuta;
 
         public string Upit
         {

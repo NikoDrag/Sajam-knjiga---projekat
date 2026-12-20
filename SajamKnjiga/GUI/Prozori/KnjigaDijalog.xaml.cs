@@ -8,11 +8,11 @@ namespace GUI.Prozori
 {
     public partial class KnjigaDijalog : Window
     {
-        private readonly Knjiga? postojeca;
+        private readonly Knjiga postojeca;
 
-        public Knjiga? Rezultat { get; private set; }
+        public Knjiga Rezultat { get; private set; }
 
-        public KnjigaDijalog(Knjiga? postojeca = null)
+        public KnjigaDijalog(Knjiga postojeca = null)
         {
             InitializeComponent();
             this.postojeca = postojeca;
@@ -54,7 +54,7 @@ namespace GUI.Prozori
             PotvrdiDugme.IsEnabled = NadjiGresku() == null;
         }
 
-        private string? NadjiGresku()
+        private string NadjiGresku()
         {
             string isbn = IsbnBox.Text.Trim();
             if (isbn == "")
@@ -103,7 +103,7 @@ namespace GUI.Prozori
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
-            string? greska = NadjiGresku();
+            string greska = NadjiGresku();
             if (greska != null)
             {
                 Greska(greska);

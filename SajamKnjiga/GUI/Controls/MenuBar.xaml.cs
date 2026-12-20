@@ -38,19 +38,19 @@ namespace GUI.Controls
 
         private string IzabraniTab()
         {
-            TabControl? tabovi = Window.GetWindow(this)?.FindName("GlavniTabControl") as TabControl;
-            TabItem? tab = tabovi?.SelectedItem as TabItem;
+            TabControl tabovi = Window.GetWindow(this)?.FindName("GlavniTabControl") as TabControl;
+            TabItem tab = tabovi?.SelectedItem as TabItem;
             return tab?.Header as string ?? "";
         }
 
-        private DataGrid? Tabela(string ime)
+        private DataGrid Tabela(string ime)
         {
             return Window.GetWindow(this)?.FindName(ime) as DataGrid;
         }
 
         private void OsveziTabelu(string ime)
         {
-            DataGrid? tabela = Tabela(ime);
+            DataGrid tabela = Tabela(ime);
             if (tabela != null && tabela.ItemsSource != null)
             {
                 tabela.Items.Refresh();

@@ -8,11 +8,11 @@ namespace GUI.Prozori
 {
     public partial class AutorDijalog : Window
     {
-        private readonly Autor? postojeci;
+        private readonly Autor postojeci;
 
-        public Autor? Rezultat { get; private set; }
+        public Autor Rezultat { get; private set; }
 
-        public AutorDijalog(Autor? postojeci = null)
+        public AutorDijalog(Autor postojeci = null)
         {
             InitializeComponent();
             this.postojeci = postojeci;
@@ -62,14 +62,14 @@ namespace GUI.Prozori
 
         private void OsveziDugme()
         {
-            string? greska = NadjiGresku();
+            string greska = NadjiGresku();
             PotvrdiDugme.IsEnabled = greska == null;
             PotvrdiDugme.ToolTip = greska;
         }
 
         
 
-        private string? NadjiGresku()
+        private string NadjiGresku()
         {
             string licnaKarta = LicnaKartaBox.Text.Trim();
             if (licnaKarta == "")
@@ -124,7 +124,7 @@ namespace GUI.Prozori
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
-            string? greska = NadjiGresku();
+            string greska = NadjiGresku();
             if (greska != null)
             {
                 Greska(greska);

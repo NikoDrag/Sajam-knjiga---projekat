@@ -9,7 +9,7 @@ namespace Core.Utils
 
         private static string NadjiFolderPodaci()
         {
-            DirectoryInfo? folder = new DirectoryInfo(AppContext.BaseDirectory);
+            DirectoryInfo folder = new DirectoryInfo(AppContext.BaseDirectory);
             while (folder != null)
             {
                 if (File.Exists(Path.Combine(folder.FullName, "SajamKnjiga.sln")))

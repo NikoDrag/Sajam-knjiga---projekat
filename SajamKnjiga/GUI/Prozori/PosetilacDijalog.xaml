@@ -3,6 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Posetilac" Width="420" SizeToContent="Height"
         ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <TabControl Margin="8">
+        <TabItem Header="Informacije">
     <Grid Margin="16">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto"/>
@@ -66,4 +68,8 @@
             <Button Content="Odustani" Width="80" IsCancel="True"/>
         </StackPanel>
     </Grid>
+        </TabItem>
+        <TabItem x:Name="KupljeneTab" Header="Kupljene"/>
+        <TabItem x:Name="ZeljeTab" Header="Zelje"/>
+    </TabControl>
 </Window>

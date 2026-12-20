@@ -9,7 +9,7 @@ namespace GUI.Controls
     public partial class StatusnaTraka : UserControl
     {
         private readonly DispatcherTimer sat = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
-        private TabControl? tabovi;
+        private TabControl tabovi;
 
         public StatusnaTraka()
         {
@@ -45,7 +45,7 @@ namespace GUI.Controls
 
         private void OsveziNaslov()
         {
-            string? tab = (tabovi?.SelectedItem as TabItem)?.Header as string;
+            string tab = (tabovi?.SelectedItem as TabItem)?.Header as string;
             NaslovTekst.Text = string.IsNullOrEmpty(tab) ? "Sajam knjiga" : "Sajam knjiga - " + tab;
         }
 

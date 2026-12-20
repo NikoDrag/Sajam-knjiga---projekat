@@ -7,11 +7,11 @@ namespace GUI.Prozori
 {
     public partial class PosetilacDijalog : Window
     {
-        private readonly Posetilac? postojeci;
+        private readonly Posetilac postojeci;
 
-        public Posetilac? Rezultat { get; private set; }
+        public Posetilac Rezultat { get; private set; }
 
-        public PosetilacDijalog(Posetilac? postojeci = null)
+        public PosetilacDijalog(Posetilac postojeci = null)
         {
             InitializeComponent();
             this.postojeci = postojeci;
@@ -22,6 +22,8 @@ namespace GUI.Prozori
             if (postojeci == null)
             {
                 Title = "Novi posetilac";
+                KupljeneTab.Visibility = Visibility.Collapsed;
+                ZeljeTab.Visibility = Visibility.Collapsed;
                 OsveziDugme();
                 return;
             }
@@ -66,7 +68,7 @@ namespace GUI.Prozori
             PotvrdiDugme.IsEnabled = NadjiGresku() == null;
         }
 
-        private string? NadjiGresku()
+        private string NadjiGresku()
         {
             string karta = KartaBox.Text.Trim();
             if (karta == "")
@@ -126,7 +128,7 @@ namespace GUI.Prozori
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
-            string? greska = NadjiGresku();
+            string greska = NadjiGresku();
             if (greska != null)
             {
                 Greska(greska);

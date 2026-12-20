@@ -6,11 +6,11 @@ namespace GUI.Prozori
 {
     public partial class IzdavacDijalog : Window
     {
-        private readonly Izdavac? postojeci;
+        private readonly Izdavac postojeci;
 
-        public Izdavac? Rezultat { get; private set; }
+        public Izdavac Rezultat { get; private set; }
 
-        public IzdavacDijalog(Izdavac? postojeci = null)
+        public IzdavacDijalog(Izdavac postojeci = null)
         {
             InitializeComponent();
             this.postojeci = postojeci;
