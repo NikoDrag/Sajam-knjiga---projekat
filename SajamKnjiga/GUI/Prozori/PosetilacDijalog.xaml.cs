@@ -1,6 +1,7 @@
 using System;
 using System.Windows;
 using Core.Models;
+using System.Windows.Controls;
 
 namespace GUI.Prozori
 {
@@ -14,12 +15,14 @@ namespace GUI.Prozori
         {
             InitializeComponent();
             this.postojeci = postojeci;
+            PoveziProveru();
             StatusBox.ItemsSource = Enum.GetValues(typeof(Status_posetioca));
             StatusBox.SelectedItem = Status_posetioca.Redovan;
 
             if (postojeci == null)
             {
                 Title = "Novi posetilac";
+                OsveziDugme();
                 return;
             }
 
@@ -43,46 +46,99 @@ namespace GUI.Prozori
             EmailBox.Text = postojeci.Email;
             GodinaBox.Text = postojeci.Trenutna_godina_clanstva.ToString();
             StatusBox.SelectedItem = postojeci.Status_Posetioca;
+            OsveziDugme();
         }
+
+        private void PoveziProveru()
+        {
+            TextBox[] polja = { KartaBox, ImeBox, PrezimeBox, UlicaBox, BrojBox,
+                        GradBox, DrzavaBox, TelefonBox, EmailBox, GodinaBox };
+            foreach (TextBox polje in polja)
+            {
+                polje.TextChanged += (s, e) => OsveziDugme();
+            }
+            DatumPicker.SelectedDateChanged += (s, e) => OsveziDugme();
+            StatusBox.SelectionChanged += (s, e) => OsveziDugme();
+        }
+
+        private void OsveziDugme()
+        {
+            PotvrdiDugme.IsEnabled = NadjiGresku() == null;
+        }
+
+        private string? NadjiGresku()
+        {
+            string karta = KartaBox.Text.Trim();
+            if (karta == "")
+            {
+                return "Unesite broj članske karte.";
+            }
+
+            if (postojeci == null && App.Servis.PosetilacDAO.Pronadji_posetioca(karta) != null)
+            {
+                return "Posetilac sa tim brojem članske karte već postoji.";
+            }
+
+            if (ImeBox.Text.Trim() == "")
+            {
+                return "Unesite ime.";
+            }
+
+            if (PrezimeBox.Text.Trim() == "")
+            {
+                return "Unesite prezime.";
+            }
+
+            if (DatumPicker.SelectedDate == null || DatumPicker.SelectedDate.Value > DateTime.Today)
+            {
+                return "Unesite ispravan datum rođenja.";
+            }
+
+            if (UlicaBox.Text.Trim() == "" || BrojBox.Text.Trim() == ""
+                || GradBox.Text.Trim() == "" || DrzavaBox.Text.Trim() == "")
+            {
+                return "Unesite kompletnu adresu (ulica, broj, grad, država).";
+            }
+
+            if (TelefonBox.Text.Trim() == "")
+            {
+                return "Unesite telefon.";
+            }
+
+            if (!EmailBox.Text.Trim().Contains('@'))
+            {
+                return "Email nije ispravan.";
+            }
+
+            if (!int.TryParse(GodinaBox.Text.Trim(), out int godina) || godina < 1)
+            {
+                return "Godina članstva mora biti ceo broj veći od 0.";
+            }
+
+            if (StatusBox.SelectedItem is not Status_posetioca)
+            {
+                return "Izaberite status.";
+            }
+
+            return null;
+        }
+
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
-            string karta = KartaBox.Text.Trim();
-            string ime = ImeBox.Text.Trim();
-            string prezime = PrezimeBox.Text.Trim();
-
-            if (karta == "" || ime == "" || prezime == "")
+            string? greska = NadjiGresku();
+            if (greska != null)
             {
-                Greska("Broj članske karte, ime i prezime su obavezni.");
-                return;
-            }
-            if (postojeci == null && App.Servis.PosetilacDAO.Pronadji_posetioca(karta) != null)
-            {
-                Greska("Posetilac sa tim brojem članske karte već postoji.");
-                return;
-            }
-            if (DatumPicker.SelectedDate == null || DatumPicker.SelectedDate.Value > DateTime.Today)
-            {
-                Greska("Unesite ispravan datum rođenja.");
-                return;
-            }
-            string email = EmailBox.Text.Trim();
-            if (email != "" && !email.Contains('@'))
-            {
-                Greska("Email nije ispravan.");
-                return;
-            }
-            if (!int.TryParse(GodinaBox.Text.Trim(), out int godina) || godina < 1)
-            {
-                Greska("Godina članstva mora biti ceo broj veći od 0.");
+                Greska(greska);
                 return;
             }
 
+            int godina = int.Parse(GodinaBox.Text.Trim());
             Adresa adresa = new Adresa(UlicaBox.Text.Trim(), BrojBox.Text.Trim(),
                 GradBox.Text.Trim(), DrzavaBox.Text.Trim());
 
-            Rezultat = new Posetilac(ime, prezime, DatumPicker.SelectedDate.Value, adresa,
-                TelefonBox.Text.Trim(), email, karta, godina,
+            Rezultat = new Posetilac(ImeBox.Text.Trim(), PrezimeBox.Text.Trim(), DatumPicker.SelectedDate!.Value, adresa,
+                TelefonBox.Text.Trim(), EmailBox.Text.Trim(), KartaBox.Text.Trim(), godina,
                 (Status_posetioca)StatusBox.SelectedItem,
                 postojeci?.Prosecna_ocena_recenzija ?? 0);
 

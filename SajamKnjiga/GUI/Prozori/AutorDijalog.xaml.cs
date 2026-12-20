@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Windows;
 using Core.Models;
+using System.Windows.Controls;
 
 namespace GUI.Prozori
 {
@@ -15,10 +16,12 @@ namespace GUI.Prozori
         {
             InitializeComponent();
             this.postojeci = postojeci;
+            PoveziProveru();
 
             if (postojeci == null)
             {
                 Title = "Novi autor";
+                OsveziDugme();
                 return;
             }
 
@@ -41,46 +44,99 @@ namespace GUI.Prozori
             TelefonBox.Text = postojeci.Telefon;
             EmailBox.Text = postojeci.Email;
             IskustvoBox.Text = postojeci.Godine_iskustva.ToString();
+            OsveziDugme();
         }
+
+        private void PoveziProveru()
+        {
+            TextBox[] polja = { LicnaKartaBox, ImeBox, PrezimeBox, UlicaBox, BrojBox,
+                        GradBox, DrzavaBox, TelefonBox, EmailBox, IskustvoBox };
+
+            foreach (TextBox polje in polja)
+            {
+                polje.TextChanged += (s, e) => OsveziDugme();
+            }
+
+            DatumPicker.SelectedDateChanged += (s, e) => OsveziDugme();
+        }
+
+        private void OsveziDugme()
+        {
+            string? greska = NadjiGresku();
+            PotvrdiDugme.IsEnabled = greska == null;
+            PotvrdiDugme.ToolTip = greska;
+        }
+
+        
+
+        private string? NadjiGresku()
+        {
+            string licnaKarta = LicnaKartaBox.Text.Trim();
+            if (licnaKarta == "")
+            {
+                return "Unesite broj lične karte.";
+            }
+
+            if (postojeci == null && App.Servis.AutorDAO.Pronadji_autora(licnaKarta) != null)
+            {
+                return "Autor sa tim brojem lične karte već postoji.";
+            }
+                
+            if (ImeBox.Text.Trim() == "")
+            {
+                return "Unesite ime.";
+            }
+                
+            if (PrezimeBox.Text.Trim() == "")
+            {
+                return "Unesite prezime.";
+            }
+                
+            if (DatumPicker.SelectedDate == null || DatumPicker.SelectedDate.Value > DateTime.Today)
+            {
+                return "Unesite ispravan datum rođenja.";
+            }
+                
+            if (UlicaBox.Text.Trim() == "" || BrojBox.Text.Trim() == ""
+                || GradBox.Text.Trim() == "" || DrzavaBox.Text.Trim() == "")
+            {
+                return "Unesite kompletnu adresu (ulica, broj, grad, država).";
+            }
+                
+            if (TelefonBox.Text.Trim() == "")
+            {
+                return "Unesite telefon.";
+            }
+                
+            if (!EmailBox.Text.Trim().Contains('@'))
+            {
+                return "Email nije ispravan.";
+            }
+                
+            if (!int.TryParse(IskustvoBox.Text.Trim(), out int iskustvo) || iskustvo < 0)
+            {
+                return "Godine iskustva moraju biti ceo broj, 0 ili veći.";
+            }
+                
+            return null;
+        }
+
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
-            string licnaKarta = LicnaKartaBox.Text.Trim();
-            string ime = ImeBox.Text.Trim();
-            string prezime = PrezimeBox.Text.Trim();
-
-            if (licnaKarta == "" || ime == "" || prezime == "")
+            string? greska = NadjiGresku();
+            if (greska != null)
             {
-                Greska("Broj lične karte, ime i prezime su obavezni.");
-                return;
-            }
-            if (postojeci == null && App.Servis.AutorDAO.Pronadji_autora(licnaKarta) != null)
-            {
-                Greska("Autor sa tim brojem lične karte već postoji.");
-                return;
-            }
-            if (DatumPicker.SelectedDate == null || DatumPicker.SelectedDate.Value > DateTime.Today)
-            {
-                Greska("Unesite ispravan datum rođenja.");
-                return;
-            }
-            string email = EmailBox.Text.Trim();
-            if (email != "" && !email.Contains('@'))
-            {
-                Greska("Email nije ispravan.");
-                return;
-            }
-            if (!int.TryParse(IskustvoBox.Text.Trim(), out int iskustvo) || iskustvo < 0)
-            {
-                Greska("Godine iskustva moraju biti ceo broj, 0 ili veći.");
+                Greska(greska);
                 return;
             }
 
+            int iskustvo = int.Parse(IskustvoBox.Text.Trim());
             Adresa adresa = new Adresa(UlicaBox.Text.Trim(), BrojBox.Text.Trim(),
                 GradBox.Text.Trim(), DrzavaBox.Text.Trim());
 
-            Rezultat = new Autor(ime, prezime, DatumPicker.SelectedDate.Value, adresa,
-                TelefonBox.Text.Trim(), email, licnaKarta, iskustvo,
+            Rezultat = new Autor(ImeBox.Text.Trim(), PrezimeBox.Text.Trim(), DatumPicker.SelectedDate!.Value, adresa,
+                TelefonBox.Text.Trim(), EmailBox.Text.Trim(), LicnaKartaBox.Text.Trim(), iskustvo,
                 postojeci?.Knjige ?? new List<Knjiga>());
 
             DialogResult = true;
